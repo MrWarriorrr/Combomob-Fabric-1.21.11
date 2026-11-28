@@ -16,10 +16,10 @@ jobs:
           gradle-version: current
       - name: Unpack and build
         run: |
-          unzip -o combomod-fabric-1.21.11.zip
-          cd combomod-fabric-1.21.11
+          for z in *.zip; do unzip -o "$z"; done
+          cd "$(dirname "$(find . -name build.gradle | head -1)")"
           gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: combomod-fabric-jar
-          path: combomod-fabric-1.21.11/build/libs/*.jar
+          path: "**/build/libs/*.jar"
